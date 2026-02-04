@@ -1,0 +1,18 @@
+<odoo>
+
+    <menuitem id="menu_vet_app" name="Patients" sequence="100" groups="vet_patients.group_vet,vet_patients.group_reception,vet_patients.group_owner" web_icon="vet_patients,static/description/icon.png"/>
+
+    <menuitem id="menu_vet_animals" name="Animals" parent="menu_vet_app" sequence="1"/>
+    <menuitem id="menu_vet_animals_list" name="All Animals" parent="menu_vet_animals" action="action_vet_animal"/>
+    <menuitem id="menu_vet_species_list" name="All Species" parent="menu_vet_animals" action="action_vet_species"/>
+
+    <menuitem id="menu_vet_vaccinations" name="Vaccinations" parent="menu_vet_app" sequence="2"/>
+    <menuitem id="menu_vet_vaccinations_list" name="All Vaccinations" parent="menu_vet_vaccinations" action="action_vet_vaccination"/>
+    <menuitem id="menu_vet_vaccination_types" name="Vaccination Types" parent="menu_vet_vaccinations" action="action_vet_vaccination_type"/>
+
+    <menuitem id="menu_vet_medical_records" name="Medical Records" parent="menu_vet_app" sequence="3"/>
+    <menuitem id="menu_vet_medical_record_list" name="All Records" parent="menu_vet_medical_records" action="action_vet_medical_record"/>
+
+    <menuitem id="menu_vet_owners" name="Owners" parent="menu_vet_app" sequence="4"/>
+    <menuitem id="menu_vet_owners_list" name="All Owners" parent="menu_vet_owners" action="action_res_partner_owner"/>
+</odoo>

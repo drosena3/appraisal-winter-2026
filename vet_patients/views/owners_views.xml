@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="view_res_partner_owner_list" model="ir.ui.view">
+        <field name="name">res.partner.owner.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Owners">
+                <field name="name"/>
+                <field name="street"/>
+                <field name="city"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="receive_newsletter"/>
+                <field name="remind_rabies"/>
+                <field name="remind_optional"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_res_partner_owner" model="ir.actions.act_window">
+        <field name="name">Owners</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('is_animal_owner','=',True)]</field>
+    </record>
+</odoo>

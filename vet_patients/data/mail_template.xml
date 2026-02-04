@@ -1,0 +1,31 @@
+<odoo>
+    <record id="email_template_vaccination_reminder" model="mail.template">
+        <field name="name">Vaccination Reminder</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="subject">Vaccination Reminder for {{ ctx.get('animal_name' )}}</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p>Dear <t t-out="object.name"/>,</p>
+                <p>This is a reminder that the vaccination <b><t t-out="ctx.get('vaccination_type_name')"/></b> for your pet <b><t t-out="ctx.get('animal_name')"/></b> will expire on <b><t t-out="ctx.get('expiration_date')"/></b>.</p>
+                <p>Please contact us to schedule the next vaccination.</p>
+            </div>
+
+        </field>
+    </record>
+
+    <record id="email_template_newsletter" model="mail.template">
+        <field name="name">Newsletter for Owners</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="subject">Vet Clinic - Latest News and Tips</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p>Hello <t t-out="object.name"/>,</p>
+                <p>Here are the latest news and updates from our veterinary clinic.</p>
+                <p><!-- Fill what you want --></p>                
+            </div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+    </record>
+</odoo>

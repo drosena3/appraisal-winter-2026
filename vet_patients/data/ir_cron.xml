@@ -1,0 +1,22 @@
+<odoo>
+    <record id="ir_cron_vaccination_reminder" model="ir.cron">
+        <field name="name">Vaccination Reminder Cron</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model.send_vaccination_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_send_newsletter" model="ir.cron">
+        <field name="name">Send Monthly Newsletter</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model.send_newsletter()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

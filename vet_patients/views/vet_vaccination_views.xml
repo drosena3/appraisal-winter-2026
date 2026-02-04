@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_vet_vaccination_list" model="ir.ui.view">
+        <field name="name">vet.vaccination.list</field>
+        <field name="model">vet.vaccination</field>
+        <field name="arch" type="xml">
+            <list string="Vaccinations">
+                <field name="animal_id"/>
+                <field name="vaccination_type_id"/>
+                <field name="vaccination_date"/>
+                <field name="expiration_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vet_vaccination_form" model="ir.ui.view">
+        <field name="name">vet.vaccination.form</field>
+        <field name="model">vet.vaccination</field>
+        <field name="arch" type="xml">
+            <form string="Vaccination">
+                <sheet>
+                    <group>
+                        <field name="animal_id"/>
+                        <field name="vaccination_type_id"/>
+                        <field name="vaccination_date"/>
+                        <field name="expiration_date"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vet_vaccination" model="ir.actions.act_window">
+        <field name="name">Vaccinations</field>
+        <field name="res_model">vet.vaccination</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
